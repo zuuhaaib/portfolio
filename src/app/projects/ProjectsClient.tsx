@@ -24,6 +24,47 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "earshot",
+    subtitle: "find out what everyone around you has on",
+    description:
+      "a social music app for iphone and android. open it anywhere and see what the people nearby are playing. if you like someone's taste, you say hello by sending them a song. if they decline, nothing happens and nobody is told. rejection, but make it painless. there are also profiles you decorate like a bedroom wall, a notice board for your city, a weekly chart of what each neighbourhood had on repeat, and local threads for finding the other four people in town who think that album is underrated.",
+    underTheHood: [
+      "it shows that someone is nearby, never where. your phone turns its location into a neighbourhood name and only that name is sent. no maps, no distances, no pins",
+      "all the data lives in a private database schema nobody outside can reach. the app only talks to it through functions that each work out who's calling and what they're allowed to do",
+      "live updates are tiny notices that say what kind of thing changed, never the content",
+      "your song sets itself from spotify, or last.fm for everyone spotify won't let in. a cron job keeps last.fm in step while the app is closed, and the api key never reaches a phone",
+      "a cast of fictional residents and a simulation that makes them wander about, so a new city isn't empty while it's being built",
+      "the server tests spin up a real postgres in memory and run the same sql that goes into supabase. they take a minute. make tea",
+    ],
+    tech: [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Spotify API",
+      "Last.fm API",
+    ],
+    live: "https://earshot.lol",
+    liveLabel: "earshot.lol",
+    github: "https://github.com/zuuhaaib/earshot",
+    note: "there is no “hey” button. we looked.",
+    screens: [
+      {
+        src: "/projects/earshot-home.webp",
+        alt: "earshot on a phone: the welcome screen, the nearby feed with someone's song playing, and the Toronto notice board",
+      },
+      {
+        src: "/projects/earshot-songs.webp",
+        alt: "earshot on a phone: picking a song to send someone instead of saying hey, and a resident's room with a pinned record and notes",
+      },
+      {
+        src: "/projects/earshot-you.webp",
+        alt: "earshot on a phone: this week's chart for Queen West, the you tab, and an empty inbox that says it's not because nobody likes you",
+      },
+    ],
+  },
+  {
     name: "Talk Tracker",
     subtitle: "chat analysis thingymahjig",
     description:
@@ -318,9 +359,8 @@ export default function ProjectsClient() {
           <div className="reveal lg:col-span-6">
             <h2 className="text-head">more questionable ideas soon</h2>
             <p className="mt-6 max-w-md">
-              currently cooking: a social music app that lets people see what
-              others nearby are jamming to. it&#39;s still in the oven, so it
-              doesn&#39;t get its own spot yet.
+              the social music app that used to be cooking here is out of the
+              oven now. it&#39;s earshot, at the top of the page.
             </p>
             <p className="mt-4 max-w-md">
               unfortunately i have not stopped making things. more projects will
